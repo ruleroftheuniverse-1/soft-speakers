@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soft Speakers</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>Soft Speakers</h1>
+        <p>Quick speaker-style presets for listening on phone or desktop.</p>
+      </header>
+
+      <section class="panel">
+        <label class="file-loader" for="fileInput">
+          <input id="fileInput" type="file" accept="audio/*" />
+          <span>Load audio file</span>
+        </label>
+        <div class="transport">
+          <button id="playBtn" disabled>Play</button>
+          <button id="pauseBtn" disabled>Pause</button>
+          <button id="stopBtn" disabled>Stop</button>
+        </div>
+        <div class="timeline-wrap">
+          <input id="timeline" type="range" min="0" max="100" value="0" step="0.01" disabled />
+          <div class="timecodes">
+            <span id="currentTime">00:00</span>
+            <span id="duration">00:00</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>Speaker Presets</h2>
+          <small>Tap to switch instantly</small>
+        </div>
+        <div id="presetGrid" class="preset-grid" role="group" aria-label="Speaker presets"></div>
+      </section>
+
+      <section class="panel controls">
+        <h2>Tone + Motion</h2>
+        <div class="control-row">
+          <label for="speed">Speed</label>
+          <input id="speed" type="range" min="0.5" max="1.75" value="1" step="0.01" />
+          <output id="speedValue">1.00x</output>
+        </div>
+        <div class="control-row">
+          <label for="pitch">Pitch</label>
+          <input id="pitch" type="range" min="-12" max="12" value="0" step="1" />
+          <output id="pitchValue">0 st</output>
+        </div>
+        <div class="control-row">
+          <label for="lowEq">Low EQ</label>
+          <input id="lowEq" type="range" min="-15" max="15" value="0" step="0.5" />
+          <output id="lowEqValue">0 dB</output>
+        </div>
+        <div class="control-row">
+          <label for="midEq">Mid EQ</label>
+          <input id="midEq" type="range" min="-15" max="15" value="0" step="0.5" />
+          <output id="midEqValue">0 dB</output>
+        </div>
+        <div class="control-row">
+          <label for="highEq">High EQ</label>
+          <input id="highEq" type="range" min="-15" max="15" value="0" step="0.5" />
+          <output id="highEqValue">0 dB</output>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
