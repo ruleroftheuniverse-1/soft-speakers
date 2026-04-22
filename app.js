@@ -215,28 +215,32 @@ ui.fileInput.addEventListener('change', async (event) => {
   }
 });
 
-ui.playBtn.addEventListener('click', async () => {
+async function resumeAndPlay() {
   if (!buffer) return;
   await audioCtx.resume();
   startPlayback(pausedAt);
-});
+}
 
-ui.pauseBtn.addEventListener('click', pausePlayback);
-ui.stopBtn.addEventListener('click', stopPlayback);
-
-ui.timeline.addEventListener('input', () => {
+function onTimelineInput() {
   if (!buffer) return;
   const targetTime = (Number(ui.timeline.value) / 100) * buffer.duration;
   pausedAt = targetTime;
   ui.currentTime.textContent = formatTime(targetTime);
   restartIfPlaying();
-});
+}
+
+function onRateControlInput() {
+  updateOutputs();
+  restartIfPlaying();
+}
+
+ui.playBtn.addEventListener('click', resumeAndPlay);
+ui.pauseBtn.addEventListener('click', pausePlayback);
+ui.stopBtn.addEventListener('click', stopPlayback);
+ui.timeline.addEventListener('input', onTimelineInput);
 
 ['speed', 'pitch'].forEach((id) => {
-  ui[id].addEventListener('input', () => {
-    updateOutputs();
-    restartIfPlaying();
-  });
+  ui[id].addEventListener('input', onRateControlInput);
 });
 
 ['lowEq', 'midEq', 'highEq'].forEach((id) => {
